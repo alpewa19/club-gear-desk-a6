@@ -1,0 +1,16 @@
+## Size and change metrics
+code-based src lines (non-empty):
+132
+code-based test lines:
+96
+low-code nodes: 38 | change: 14 switch: 1 function: 0 | JSONata expressions: 21
+flows.json lines:
+     894
+L1 race fix diff lines (+/-):
+61
+code fixes diff lines (+/-) for src+html:
+42
+low-code node_modules:
+234M
+low-code installed packages (npm ls --all count):
+     517

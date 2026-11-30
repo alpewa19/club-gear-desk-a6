@@ -1,0 +1,41 @@
+
+> club-gear-desk-code@1.0.0 test
+> node --test tests/
+
+✔ T1 normal (1.264959ms)
+✔ T2 normal, input normalisation (0.105708ms)
+✔ T3 boundary: quantity = units left (0.073709ms)
+✔ T4 boundary: quantity = units left + 1 (0.07275ms)
+✔ T5 boundary: quantity 0 (0.071709ms)
+✔ T6 boundary: quantity 6 (above per-request limit) (0.05725ms)
+✔ T7 invalid input: unknown item (0.066625ms)
+✔ T8 failure handling: item in maintenance (0.055292ms)
+✔ T9 repeated operation (0.094875ms)
+✔ T10 error feedback without side effects (0.102ms)
+✔ S1 HTML in item code (0.075375ms)
+✔ S2 object key as item code (0.691125ms)
+✔ S3 negative quantity (0.043292ms)
+✔ S4 very long item code (5000 chars) (0.050584ms)
+✔ AC6 reset: a fresh state restores the catalog and the counter (0.067083ms)
+✔ reserve never mutates the state it was given (0.065166ms)
+✔ R1 (F1) item with a no-break space (U+00A0) is not trimmed (0.115833ms)
+✔ R2 (F1) quantity with a no-break space is not trimmed (0.071375ms)
+✔ R3 (F4) rule order: unknown item and bad quantity (0.039333ms)
+✔ R4 (F4) rule order: maintenance item and bad quantity (0.032125ms)
+✔ R5 (F4) rule order: maintenance item and quantity above stock (0.0315ms)
+✔ R6 (F3) quantity longer than 3 digits (0.02175ms)
+✔ normaliseItem trims and upper-cases text, rejects other types (1.040042ms)
+✔ parseQuantity accepts whole numbers 1-5 as text or number (0.259167ms)
+✔ catalog data is frozen (0.063875ms)
+✔ messageFor throws on an unknown reason code (0.229542ms)
+✔ F1: only ASCII whitespace is trimmed, as JSONata $trim does in the low-code version (0.065125ms)
+✔ F10: the quantity message is built from MAX_PER_REQUEST (0.558042ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.603125
+exit=0

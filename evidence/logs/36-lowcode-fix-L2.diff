@@ -1,0 +1,34 @@
+diff --git a/low-code/flows.json b/low-code/flows.json
+index b037f85..9018718 100644
+--- a/low-code/flows.json
++++ b/low-code/flows.json
+@@ -51,7 +51,7 @@
+         "id": "chg_stock_view",
+         "type": "change",
+         "z": "tab_gear",
+-        "name": "Stock table data",
++        "name": "Stock table data (to all clients)",
+         "rules": [
+             {
+                 "t": "set",
+@@ -59,6 +59,11 @@
+                 "pt": "msg",
+                 "to": "($s := $flowContext(\"state\") ? $flowContext(\"state\") : { \"stock\": $merge($env(\"CATALOG\").{ code: stock }), \"nextId\": 1 }; $env(\"CATALOG\").{ \"code\": code, \"name\": name, \"left\": $lookup($s.stock, code), \"maintenance\": maintenance })",
+                 "tot": "jsonata"
++            },
++            {
++                "t": "delete",
++                "p": "_client",
++                "pt": "msg"
+             }
+         ],
+         "x": 1010,
+@@ -754,7 +759,7 @@
+                 "t": "set",
+                 "p": "payload",
+                 "pt": "msg",
+-                "to": "(\n  $code := reasonCode;\n  {\n    \"reserved\": $code = \"RESERVED\",\n    \"reasonCode\": $code,\n    \"message\":\n      $code = \"RESERVED\" ? \"Reserved \" & qty & \" x \" & item.name & \". Reservation \" & reservationId & \". \" & (left - qty) & \" left.\" :\n      $code = \"INSUFFICIENT_STOCK\" ? \"Not enough stock: \" & left & \" x \" & item.name & \" available, \" & qty & \" requested.\" :\n      $code = \"ITEM_UNAVAILABLE\" ? item.name & \" is under maintenance and cannot be reserved.\" :\n      $code = \"INVALID_ITEM\" ? \"Unknown item code. Use one of: \" & $join($env(\"CATALOG\").code, \", \") & \".\" :\n      \"Quantity must be a whole number from 1 to 5.\",\n    \"reservationId\": $code = \"RESERVED\" ? reservationId : null,\n    \"stock\": state.stock\n  }\n)",
++                "to": "(\n  $code := reasonCode;\n  {\n    \"reserved\": $code = \"RESERVED\",\n    \"reasonCode\": $code,\n    \"message\":\n      $code = \"RESERVED\" ? \"Reserved \" & qty & \" x \" & item.name & \". Reservation \" & reservationId & \". \" & (left - qty) & \" left.\" :\n      $code = \"INSUFFICIENT_STOCK\" ? \"Not enough stock: \" & left & \" x \" & item.name & \" available, \" & qty & \" requested.\" :\n      $code = \"ITEM_UNAVAILABLE\" ? item.name & \" is under maintenance and cannot be reserved.\" :\n      $code = \"INVALID_ITEM\" ? \"Unknown item code. Use one of: \" & $join($env(\"CATALOG\").code, \", \") & \".\" :\n      \"Quantity must be a whole number from 1 to \" & $env(\"MAX_PER_REQUEST\") & \".\",\n    \"reservationId\": $code = \"RESERVED\" ? reservationId : null,\n    \"stock\": state.stock\n  }\n)",
+                 "tot": "jsonata"
+             }
+         ],

@@ -27,3 +27,5 @@ Welcome to Node-RED
 30 Nov 14:20:04 - [info] [ui-base:Club Gear Desk] Disconnected g5-hrENTdLTwHpTDAAAB due to transport close
 30 Nov 14:20:24 - [info] [ui-base:Club Gear Desk] Disconnected oR0NoKtO65BnyAkOAAAC due to transport close
 30 Nov 14:20:29 - [info] [ui-base:Club Gear Desk] Disconnected b60RjSX_NfEFumo1AAAD due to transport close
+30 Nov 14:23:29 - [info] Stopping flows
+30 Nov 14:23:29 - [info] Stopped flows

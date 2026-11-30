@@ -1,0 +1,5 @@
+concurrent requests: 200
+RESERVED: 1 -> ids R-001
+INSUFFICIENT_STOCK: 199
+final state: {"stock":{"CAM-01":4,"TRI-02":2,"MIC-03":0,"PRJ-04":1},"nextId":2}
+RESULT: correct (no oversell)

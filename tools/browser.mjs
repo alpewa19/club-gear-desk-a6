@@ -81,6 +81,7 @@ export async function launch(port = 9333) {
       await fs.writeFile(file, Buffer.from(data, 'base64'))
     },
     sleep,
+    send,
     async close() { socket.close(); proc.kill(); await sleep(300); await fs.rm(profile, { recursive: true, force: true }) },
   }
   return api
