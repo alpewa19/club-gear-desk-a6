@@ -5,7 +5,7 @@
 - **Assignment:** #06, code-based vs low-code with agentic review and security assessment
 - **Chosen application:** Club Gear Desk, equipment reservation for a fictional student media club (Smart Campus was not used)
 - **AI assistant:** Claude (Claude Code, model Claude Opus 5.5). The AI-use record is in Appendix A.
-- **Repository (supplementary):** https://github.com/alpewa19/club-gear-desk-a6. It holds the source of both versions, the `flows.json` export, the contract, logs and screenshots. Everything required for grading is in this PDF; the repository is only an extra source.
+- **Repository (supplementary):** https://github.com/alpewa19/club-gear-desk-a6. It holds the source of both versions, the `flows.json` export, the contract, logs and screenshots. A live demo of the code-based version is at https://alpewa19.github.io/club-gear-desk-a6/code-based/ (the same 20 UI cases pass there: `48-live-demo-ui.log`). Everything required for grading is in this PDF; the repository and the demo are only extra sources.
 
 ## 1. Summary
 

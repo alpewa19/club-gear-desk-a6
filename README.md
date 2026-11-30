@@ -7,6 +7,8 @@ One feature, *Reserve equipment* for a fictional student media club, built twice
 
 Both versions pass the same 20 cases in the browser (10 planned, 4 security, 6 regression). The report with the contract, test table, AI review log, security assessment, comparison matrix and release decision is in [`report/`](report/).
 
+Live demo of the code-based version: https://alpewa19.github.io/club-gear-desk-a6/code-based/ (the same 20 UI cases pass there, `evidence/logs/48-live-demo-ui.log`). The low-code version needs a running Node-RED server, so it runs locally only.
+
 ## Layout
 
 | Path | Contents |
