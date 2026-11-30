@@ -1,0 +1,260 @@
+{
+  "passed": 14,
+  "total": 14,
+  "dialogs": [],
+  "mobileHorizontalOverflow": false,
+  "rows": [
+    {
+      "id": "T1",
+      "expected": "RESERVED",
+      "observed": {
+        "verdict": "Reserved",
+        "code": "RESERVED",
+        "message": "Reserved 1 x Tripod. Reservation R-001. 1 left.",
+        "rid": "R-001",
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 1,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "T2",
+      "expected": "RESERVED",
+      "observed": {
+        "verdict": "Reserved",
+        "code": "RESERVED",
+        "message": "Reserved 2 x Camera kit. Reservation R-001. 2 left.",
+        "rid": "R-001",
+        "stock": {
+          "CAM-01": 2,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "T3",
+      "expected": "RESERVED",
+      "observed": {
+        "verdict": "Reserved",
+        "code": "RESERVED",
+        "message": "Reserved 4 x Camera kit. Reservation R-001. 0 left.",
+        "rid": "R-001",
+        "stock": {
+          "CAM-01": 0,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "T4",
+      "expected": "INSUFFICIENT_STOCK",
+      "observed": {
+        "verdict": "Rejected",
+        "code": "INSUFFICIENT_STOCK",
+        "message": "Not enough stock: 4 x Camera kit available, 5 requested.",
+        "rid": "—",
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "T5",
+      "expected": "INVALID_QUANTITY",
+      "observed": {
+        "verdict": "Rejected",
+        "code": "INVALID_QUANTITY",
+        "message": "Quantity must be a whole number from 1 to 5.",
+        "rid": "—",
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "T6",
+      "expected": "INVALID_QUANTITY",
+      "observed": {
+        "verdict": "Rejected",
+        "code": "INVALID_QUANTITY",
+        "message": "Quantity must be a whole number from 1 to 5.",
+        "rid": "—",
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "T7",
+      "expected": "INVALID_ITEM",
+      "observed": {
+        "verdict": "Rejected",
+        "code": "INVALID_ITEM",
+        "message": "Unknown item code. Use one of: CAM-01, TRI-02, MIC-03, PRJ-04.",
+        "rid": "—",
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "T8",
+      "expected": "ITEM_UNAVAILABLE",
+      "observed": {
+        "verdict": "Rejected",
+        "code": "ITEM_UNAVAILABLE",
+        "message": "Mini projector is under maintenance and cannot be reserved.",
+        "rid": "—",
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "T9",
+      "expected": "RESERVED",
+      "observed": {
+        "verdict": "Reserved",
+        "code": "RESERVED",
+        "message": "Reserved 1 x Tripod. Reservation R-002. 1 left.",
+        "rid": "R-002",
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 1,
+          "MIC-03": 0,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "T10",
+      "expected": "RESERVED",
+      "observed": {
+        "verdict": "Reserved",
+        "code": "RESERVED",
+        "message": "Reserved 1 x Camera kit. Reservation R-001. 3 left.",
+        "rid": "R-001",
+        "stock": {
+          "CAM-01": 3,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "S1",
+      "expected": "INVALID_ITEM",
+      "observed": {
+        "verdict": "Rejected",
+        "code": "INVALID_ITEM",
+        "message": "Unknown item code. Use one of: CAM-01, TRI-02, MIC-03, PRJ-04.",
+        "rid": "—",
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "S2",
+      "expected": "INVALID_ITEM",
+      "observed": {
+        "verdict": "Rejected",
+        "code": "INVALID_ITEM",
+        "message": "Unknown item code. Use one of: CAM-01, TRI-02, MIC-03, PRJ-04.",
+        "rid": "—",
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "S3",
+      "expected": "INVALID_QUANTITY",
+      "observed": {
+        "verdict": "Rejected",
+        "code": "INVALID_QUANTITY",
+        "message": "Quantity must be a whole number from 1 to 5.",
+        "rid": "—",
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "S4",
+      "expected": "INVALID_ITEM",
+      "observed": {
+        "verdict": "Rejected",
+        "code": "INVALID_ITEM",
+        "message": "Unknown item code. Use one of: CAM-01, TRI-02, MIC-03, PRJ-04.",
+        "rid": "—",
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "imgs": 0
+      },
+      "pass": true
+    }
+  ]
+}

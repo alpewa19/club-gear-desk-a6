@@ -1,0 +1,27 @@
+
+> club-gear-desk-low-code@1.0.0 start
+> NODE_ENV=production node-red --settings ./settings.js --userDir . flows.json
+
+30 Nov 14:16:25 - [info] 
+
+Welcome to Node-RED
+===================
+
+30 Nov 14:16:25 - [info] Node-RED version: v5.0.9
+30 Nov 14:16:25 - [info] Node.js  version: v26.13.0
+30 Nov 14:16:25 - [info] Darwin 25.5.0 arm64 LE
+30 Nov 14:16:25 - [info] Palette editor disabled : user settings
+30 Nov 14:16:25 - [info] Loading palette nodes
+30 Nov 14:16:26 - [info] Settings file  : /Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/low-code/settings.js
+30 Nov 14:16:26 - [info] Context store  : 'default' [module=memory]
+30 Nov 14:16:26 - [info] User directory : /Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/low-code
+30 Nov 14:16:26 - [warn] Projects disabled : editorTheme.projects.enabled=false
+30 Nov 14:16:26 - [info] Flows file     : /Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/low-code/flows.json
+30 Nov 14:16:26 - [warn] Using unencrypted credentials
+30 Nov 14:16:26 - [info] Server now running at http://127.0.0.1:1880/
+30 Nov 14:16:26 - [info] Starting flows
+30 Nov 14:16:26 - [info] [ui-base:Club Gear Desk] Node-RED Dashboard 2.0 (v1.36.0) started at /dashboard
+30 Nov 14:16:26 - [info] [ui-base:Club Gear Desk] Created socket.io server bound to Node-RED port at path /dashboard/socket.io
+30 Nov 14:16:26 - [info] Started flows
+30 Nov 14:17:13 - [info] [ui-base:Club Gear Desk] Disconnected UDAWLPar0lD-KZmoAAAA due to transport close
+30 Nov 14:17:19 - [info] [ui-base:Club Gear Desk] Disconnected 30KCiLutH8ziTtx4AAAB due to transport close

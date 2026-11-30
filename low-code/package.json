@@ -1,0 +1,13 @@
+{
+  "name": "club-gear-desk-low-code",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Assignment 06: low-code Club Gear Desk built in Node-RED + FlowFuse Dashboard 2.0",
+  "scripts": {
+    "start": "NODE_ENV=production node-red --settings ./settings.js --userDir . flows.json"
+  },
+  "dependencies": {
+    "node-red": "5.0.9",
+    "@flowfuse/node-red-dashboard": "1.36.0"
+  }
+}

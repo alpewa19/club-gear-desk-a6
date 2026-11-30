@@ -5,3 +5,9 @@ code,implementation,start,1796030041,14:14:01
 code,implementation,end,1796030085,14:14:45
 code,testing,start,1796030085,14:14:45
 code,testing,end,1796030095,14:14:55
+lowcode,setup,start,1796030134,14:15:34
+lowcode,setup,end,1796030184,14:16:24
+lowcode,implementation,start,1796030184,14:16:24
+lowcode,implementation,end,1796030195,14:16:35
+lowcode,testing,start,1796030195,14:16:35
+lowcode,testing,end,1796030245,14:17:25
