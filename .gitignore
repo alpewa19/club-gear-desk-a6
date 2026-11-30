@@ -1,0 +1,12 @@
+node_modules/
+low-code/.config.*.json
+low-code/.config.*.json.backup
+low-code/.flows.json.backup
+low-code/.flows_cred.json.backup
+low-code/flows_cred.json
+low-code/lib/
+low-code/context/
+report/*.html
+submission/
+Submission.md
+.DS_Store

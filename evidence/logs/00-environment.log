@@ -1,0 +1,10 @@
+# Environment
+ProductName:		macOS
+ProductVersion:		26.5
+BuildVersion:		25F71
+node v26.13.0
+npm 11.20.0
+Google Chrome 158.0.8127.37 
+Python 3.14.6
+git version 2.50.1 (Apple Git-155)
+uv 0.8.22 (ade2bdbd2 2025-09-23)
