@@ -25,3 +25,16 @@ Welcome to Node-RED
 30 Nov 14:16:26 - [info] Started flows
 30 Nov 14:17:13 - [info] [ui-base:Club Gear Desk] Disconnected UDAWLPar0lD-KZmoAAAA due to transport close
 30 Nov 14:17:19 - [info] [ui-base:Club Gear Desk] Disconnected 30KCiLutH8ziTtx4AAAB due to transport close
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at parse (/Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/low-code/node_modules/@node-red/editor-api/node_modules/body-parser/lib/types/json.js:96:19)
+    at /Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/low-code/node_modules/@node-red/editor-api/node_modules/body-parser/lib/read.js:128:18
+    at AsyncResource.runInAsyncScope (node:async_hooks:226:14)
+    at invokeCallback (/Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/low-code/node_modules/raw-body/index.js:238:16)
+    at done (/Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/low-code/node_modules/raw-body/index.js:227:7)
+    at IncomingMessage.onEnd (/Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/low-code/node_modules/raw-body/index.js:287:7)
+    at IncomingMessage.emit (node:events:514:20)
+    at endReadableNT (node:internal/streams/readable:2147:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+30 Nov 14:19:12 - [info] Stopping flows
+30 Nov 14:19:12 - [info] Stopped flows

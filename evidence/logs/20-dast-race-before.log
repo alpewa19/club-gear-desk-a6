@@ -1,0 +1,5 @@
+concurrent requests: 20
+RESERVED: 4 -> ids R-001, R-001, R-001, R-001
+INSUFFICIENT_STOCK: 16
+final state: {"stock":{"CAM-01":4,"TRI-02":2,"MIC-03":0,"PRJ-04":1},"nextId":2}
+RESULT: OVERSOLD (4 reservations for 1 unit)

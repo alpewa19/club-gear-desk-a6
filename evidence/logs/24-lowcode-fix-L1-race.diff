@@ -1,0 +1,115 @@
+diff --git a/low-code/flows.json b/low-code/flows.json
+index 577ff62..b037f85 100644
+--- a/low-code/flows.json
++++ b/low-code/flows.json
+@@ -460,7 +460,7 @@
+         "type": "comment",
+         "z": "tab_gear",
+         "name": "4. Reserve: rules in contract order (first match wins)",
+-        "info": "INVALID_ITEM -> INVALID_QUANTITY -> ITEM_UNAVAILABLE -> INSUFFICIENT_STOCK -> RESERVED. A rejected request never writes flow.state.",
++        "info": "INVALID_ITEM -> INVALID_QUANTITY -> ITEM_UNAVAILABLE -> INSUFFICIENT_STOCK -> RESERVED. A rejected request never writes flow.state. The final stock check is repeated inside \"Re-check + commit (atomic)\" so concurrent requests cannot oversell.",
+         "x": 240,
+         "y": 560,
+         "wires": []
+@@ -669,7 +669,7 @@
+         "id": "chg_reserved",
+         "type": "change",
+         "z": "tab_gear",
+-        "name": "RESERVED: number + new stock",
++        "name": "Candidate RESERVED",
+         "rules": [
+             {
+                 "t": "set",
+@@ -677,20 +677,6 @@
+                 "pt": "msg",
+                 "to": "RESERVED",
+                 "tot": "str"
+-            },
+-            {
+-                "t": "set",
+-                "p": "reservationId",
+-                "pt": "msg",
+-                "to": "\"R-\" & $pad($string(state.nextId), -3, \"0\")",
+-                "tot": "jsonata"
+-            },
+-            {
+-                "t": "set",
+-                "p": "state",
+-                "pt": "msg",
+-                "to": "{ \"stock\": $merge([state.stock, { item.code: left - qty }]), \"nextId\": state.nextId + 1 }",
+-                "tot": "jsonata"
+             }
+         ],
+         "x": 760,
+@@ -705,8 +691,43 @@
+         "id": "chg_commit",
+         "type": "change",
+         "z": "tab_gear",
+-        "name": "Commit flow.state",
++        "name": "Re-check + commit (atomic)",
+         "rules": [
++            {
++                "t": "set",
++                "p": "fresh",
++                "pt": "msg",
++                "to": "$flowContext(\"state\") ? $flowContext(\"state\") : { \"stock\": $merge($env(\"CATALOG\").{ code: stock }), \"nextId\": 1 }",
++                "tot": "jsonata"
++            },
++            {
++                "t": "set",
++                "p": "left",
++                "pt": "msg",
++                "to": "$lookup(fresh.stock, item.code)",
++                "tot": "jsonata"
++            },
++            {
++                "t": "set",
++                "p": "reasonCode",
++                "pt": "msg",
++                "to": "qty > left ? \"INSUFFICIENT_STOCK\" : \"RESERVED\"",
++                "tot": "jsonata"
++            },
++            {
++                "t": "set",
++                "p": "reservationId",
++                "pt": "msg",
++                "to": "reasonCode = \"RESERVED\" ? \"R-\" & $pad($string(fresh.nextId), -3, \"0\") : null",
++                "tot": "jsonata"
++            },
++            {
++                "t": "set",
++                "p": "state",
++                "pt": "msg",
++                "to": "reasonCode = \"RESERVED\" ? { \"stock\": $merge([fresh.stock, { item.code: left - qty }]), \"nextId\": fresh.nextId + 1 } : fresh",
++                "tot": "jsonata"
++            },
+             {
+                 "t": "set",
+                 "p": "state",
+@@ -715,7 +736,7 @@
+                 "tot": "msg"
+             }
+         ],
+-        "x": 980,
++        "x": 1000,
+         "y": 780,
+         "wires": [
+             [
+@@ -737,7 +758,7 @@
+                 "tot": "jsonata"
+             }
+         ],
+-        "x": 1180,
++        "x": 1240,
+         "y": 700,
+         "wires": [
+             [
+@@ -752,7 +773,7 @@
+         "name": "return",
+         "mode": "return",
+         "links": [],
+-        "x": 1345,
++        "x": 1405,
+         "y": 700,
+         "wires": []
+     },

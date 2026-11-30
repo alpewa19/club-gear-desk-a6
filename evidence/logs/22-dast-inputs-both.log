@@ -1,0 +1,10 @@
+SAME P5 item as array: code-based=INVALID_ITEM low-code=INVALID_ITEM
+SAME P6 quantity as number 2: code-based=RESERVED low-code=RESERVED
+SAME P7 quantity true: code-based=INVALID_QUANTITY low-code=INVALID_QUANTITY
+DIFF P8 item with no-break space: code-based=RESERVED low-code=INVALID_ITEM
+SAME P9 item with tab and newline: code-based=RESERVED low-code=RESERVED
+DIFF P10 quantity with no-break space: code-based=RESERVED low-code=INVALID_QUANTITY
+SAME P11 quantity "007": code-based=INVALID_QUANTITY low-code=INVALID_QUANTITY
+SAME P12 quantity "03": code-based=RESERVED low-code=RESERVED
+SAME P13 item lowercase with inner space "cam -01": code-based=INVALID_ITEM low-code=INVALID_ITEM
+2 input(s) behave differently

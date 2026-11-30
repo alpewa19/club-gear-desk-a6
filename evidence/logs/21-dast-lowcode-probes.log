@@ -1,0 +1,35 @@
+## DAST probes against own Node-RED instance on 127.0.0.1:1880 (no other hosts)
+### P1 malformed JSON body
+HTTP/1.1 400 Bad Request
+Content-Security-Policy: default-src 'none'
+X-Content-Type-Options: nosniff
+Content-Type: text/html; charset=utf-8
+Content-Length: 138
+Date: Mon, 30 Nov 2026 09:18:27 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+### P2 editor admin API without login: GET /flows (status, first bytes)
+200
+[{"id":"tab_gear","type":"tab","label":"Club Gear Desk","disabled":false,"info":"Assignment 06 low-code version of the C
+### P3 GET /settings
+200
+### P4 POST /api/reset needs no auth (anyone who can reach the server can wipe stock)
+200
+### P5 type confusion: item as array
+{"reserved":false,"reasonCode":"INVALID_ITEM","message":"Unknown item code. Use one of: CAM-01, TRI-02, MIC-03, PRJ-04.","reservationId":null,"stock":{"CAM-01":4,"TRI-02":2,"MIC-03":1,"PRJ-04":1}}
+### P6 quantity as JSON number 2
+{"reserved":true,"reasonCode":"RESERVED","message":"Reserved 2 x Tripod. Reservation R-001. 0 left.","reservationId":"R-001","stock":{"CAM-01":4,"TRI-02":0,"MIC-03":1,"PRJ-04":1}}
+### P7 quantity true
+{"reserved":false,"reasonCode":"INVALID_QUANTITY","message":"Quantity must be a whole number from 1 to 5.","reservationId":null,"stock":{"CAM-01":4,"TRI-02":2,"MIC-03":1,"PRJ-04":1}}
+(P8-P13 type and whitespace inputs: see 22-dast-inputs-both.log, run from a Node script)
+### P14 form-encoded body instead of JSON
+{"reserved":true,"reasonCode":"RESERVED","message":"Reserved 1 x Tripod. Reservation R-001. 1 left.","reservationId":"R-001","stock":{"CAM-01":4,"TRI-02":1,"MIC-03":1,"PRJ-04":1}}
+### P15 listening address
+node    37272 ruslanalpenov   13u  IPv4 0xdc961864e4607add      0t0  TCP 127.0.0.1:1880 (LISTEN)
+### P16 response headers on /dashboard/gear
+HTTP/1.1 200 OK

@@ -1,0 +1,10 @@
+{"info":0,"low":0,"moderate":37,"high":6,"critical":0,"total":43} deps: 538
+@node-red/editor-api high {"name":"node-red","version":"5.0.10","isSemVerMajor":false}
+@node-red/nodes high {"name":"node-red","version":"5.0.10","isSemVerMajor":false}
+body-parser high {"name":"node-red","version":"5.0.10","isSemVerMajor":false}
+multer high {"name":"node-red","version":"5.0.10","isSemVerMajor":false}
+node-red high {"name":"node-red","version":"5.0.10","isSemVerMajor":false}
+undici high true
+234M	node_modules
+  "5.0.9": "2026-10-21T10:44:55.851Z",
+  "5.0.10": "2026-11-17T10:56:54.836Z",
