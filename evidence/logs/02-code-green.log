@@ -1,0 +1,33 @@
+
+> club-gear-desk-code@1.0.0 test
+> node --test tests/
+
+✔ T1 normal (0.994291ms)
+✔ T2 normal, input normalisation (0.094917ms)
+✔ T3 boundary: quantity = units left (0.066458ms)
+✔ T4 boundary: quantity = units left + 1 (0.075708ms)
+✔ T5 boundary: quantity 0 (0.083209ms)
+✔ T6 boundary: quantity 6 (above per-request limit) (0.055625ms)
+✔ T7 invalid input: unknown item (0.085125ms)
+✔ T8 failure handling: item in maintenance (0.055208ms)
+✔ T9 repeated operation (0.1215ms)
+✔ T10 error feedback without side effects (0.176208ms)
+✔ S1 HTML in item code (0.095791ms)
+✔ S2 object key as item code (0.046958ms)
+✔ S3 negative quantity (0.038583ms)
+✔ S4 very long item code (5000 chars) (0.039375ms)
+✔ AC6 reset: a fresh state restores the catalog and the counter (0.651125ms)
+✔ reserve never mutates the state it was given (0.091083ms)
+✔ normaliseItem trims and upper-cases text, rejects other types (0.832625ms)
+✔ parseQuantity accepts whole numbers 1-5 as text or number (0.205167ms)
+✔ catalog data is frozen (0.069291ms)
+✔ messageFor throws on an unknown reason code (0.23225ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.839708
+exit=0

@@ -1,0 +1,65 @@
+
+> club-gear-desk-code@1.0.0 test
+> node --test tests/
+
+node:internal/modules/esm/resolve:241
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/code-based/src/inventory.js' imported from /Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/code-based/tests/contract.test.js
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
+    at #resolve (node:internal/modules/esm/loader:690:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:389:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/code-based/src/inventory.js'
+}
+
+Node.js v26.13.0
+✖ tests/contract.test.js (85.8655ms)
+node:internal/modules/esm/resolve:241
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/code-based/src/validation.js' imported from /Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/code-based/tests/units.test.js
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
+    at #resolve (node:internal/modules/esm/loader:690:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:389:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/code-based/src/validation.js'
+}
+
+Node.js v26.13.0
+✖ tests/units.test.js (83.518ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.332166
+
+✖ failing tests:
+
+test at tests/contract.test.js:1:1
+✖ tests/contract.test.js (85.8655ms)
+  'test failed'
+
+test at tests/units.test.js:1:1
+✖ tests/units.test.js (83.518ms)
+  'test failed'
+exit=1

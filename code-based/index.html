@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <title>Club Gear Desk (code-based)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">Club Gear Desk · code-based version</p>
+        <h1>Reserve equipment</h1>
+        <p class="subtitle">Fictional student media club. No accounts, no real data. Stock lives in this browser tab only.</p>
+      </header>
+
+      <section class="card" aria-labelledby="stock-title">
+        <div class="head">
+          <h2 id="stock-title">Catalog and stock</h2>
+          <button type="button" id="reset" class="secondary">Reset demo stock</button>
+        </div>
+        <table class="stock">
+          <thead><tr><th scope="col">Code</th><th scope="col">Item</th><th scope="col">Left</th><th scope="col">Status</th></tr></thead>
+          <tbody id="stock"></tbody>
+        </table>
+      </section>
+
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">New reservation</h2>
+        <form id="reserve-form" novalidate>
+          <div class="grid">
+            <label>Item code
+              <input id="item" name="item" type="text" autocomplete="off" placeholder="CAM-01" />
+            </label>
+            <label>Quantity (1–5)
+              <input id="quantity" name="quantity" type="text" inputmode="numeric" autocomplete="off" placeholder="1" />
+            </label>
+          </div>
+          <button type="submit">Reserve</button>
+        </form>
+        <div id="result" class="result" role="status" aria-live="polite" hidden>
+          <p class="verdict" id="verdict"></p>
+          <p id="message"></p>
+          <p class="code">Reason code: <code id="code"></code> · Reservation: <code id="rid"></code></p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="src/ui.js"></script>
+  </body>
+</html>

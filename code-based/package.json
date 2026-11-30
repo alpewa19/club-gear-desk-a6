@@ -1,0 +1,11 @@
+{
+  "name": "club-gear-desk-code",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Assignment 06: code-based Club Gear Desk equipment reservation (no dependencies)",
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "python3 -m http.server 8016 --bind 127.0.0.1"
+  }
+}
