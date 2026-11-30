@@ -5,13 +5,31 @@
 - **Assignment:** #06, code-based vs low-code with agentic review and security assessment
 - **Chosen application:** Club Gear Desk, equipment reservation for a fictional student media club (Smart Campus was not used)
 - **AI assistant:** Claude (Claude Code, model Claude Opus 5.5). The AI-use record is in Appendix A.
-- **Repository:** https://github.com/alpewa19/club-gear-desk-a6 (source of both versions, `flows.json` export, contract, logs, screenshots)
+- **Repository (supplementary):** https://github.com/alpewa19/club-gear-desk-a6. It holds the source of both versions, the `flows.json` export, the contract, logs and screenshots. Everything required for grading is in this PDF; the repository is only an extra source.
 
 ## 1. Summary
 
 I built one feature, *Reserve equipment*, twice against the same written contract: once as plain HTML/JavaScript modules and once in Node-RED with FlowFuse Dashboard 2.0. Both versions pass all 20 shared cases (10 planned cases, 4 security cases and 6 regression cases added after the review) in the browser. The low-code version also passes them through its HTTP API. A read-only AI agent reviewed the code-based version and proposed 11 findings. I checked each one with a command or a mutation. 8 were confirmed, 2 were partly confirmed, and 1 is still unverified. Two of the agent's predictions turned out to be wrong. I fixed six issues in the code-based version and two defects that the security tests found in the low-code version. The worst of those was a race that let 20 concurrent requests reserve the only microphone 4 times.
 
 **Recommendation:** code-based. **Release decision:** code-based *Ready with conditions* (classroom demo on one device); low-code *Not ready* beyond a single-user local demo (section 10.4).
+
+### Where each requirement is covered
+
+| Requirement from the brief | Section |
+|---|---|
+| Full name, group, assignment number, chosen application, AI assistant | Header |
+| Task 1: user, problem, feature and scope (150–250 words); 4–6 acceptance criteria; inputs, outputs, example data; baseline, tools and environment | 2.1–2.4 |
+| Feature contract and architecture/workflow overview | 2, 3 |
+| Task 2: code-based implementation, separated layers, run instructions, AI prompts and my decisions | 3, 4, Appendix A |
+| Task 3: low-code implementation, platform restrictions and workarounds, labelled incomplete or mocked parts | 5 |
+| Screenshots or demo evidence of both implementations | 3, 4, 5, Appendix B |
+| Task 4: at least eight identical test cases with expected, code-based observed, low-code observed and Pass/Fail | 6 |
+| Task 5: agentic review log, at least five findings classified and verified, at least two fixes | 7, Appendices C–D |
+| Task 6: threat model, SAST/DAST/SCA, input/output and secrets, agent permissions and prompt injection, security checklist | 8 |
+| Task 7: time per phase and measured comparison matrix with a recommendation | 9 |
+| Task 8: defects and fixes, limitations, residual risks, release decision, 150–200 word reflection, next improvement | 10 |
+| AI-use record: tool and date, prompt summary, output used, problems found, changes made, verification sources | Appendix A |
+| Source and export files | Attached `flows.json` and `A6_Alpenov_Ruslan_source.zip` (both versions, contract, test tools); the same files are in the repository |
 
 ## 2. Task 1: baseline and requirements
 
