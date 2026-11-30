@@ -1,0 +1,6 @@
+client A result: Reserved 2 x Camera kit. Reservation R-001. 2 left.
+client B result card: none (private result not leaked)
+client B stock table CAM-01 left: 4 (shared stock is expected to update for everyone)
+B open page after another API client reserved 2 x TRI-02: TRI-02 left = 0
+B after page reload: TRI-02 left = 0
+server says: {"CAM-01":4,"TRI-02":0,"MIC-03":1,"PRJ-04":1}

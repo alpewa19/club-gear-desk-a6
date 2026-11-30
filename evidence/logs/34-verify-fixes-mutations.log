@@ -1,0 +1,18 @@
+# Same mutations re-run after the fixes (scratch copy; real code unchanged)
+
+## F4 swap maintenance above quantity check
+ℹ fail 1
+ℹ pass 27
+✖ R4 (F4) rule order: maintenance item and bad quantity (0.633583ms)
+
+## F6 verdict always 'Reserved'
+passed 5/20; dialogs=0; mobileOverflow=false
+
+## F8 thrown error inside reserve()
+after a thrown error the card shows: "UNEXPECTED_ERROR | Something went wrong. Nothing was reserved. Reload the page and try again." | CAM-01 left: 3
+
+## F8 file:// open
+file:// warning visible: true | The app script did not load. Start it with npm start and ope
+
+## F10 MAX_PER_REQUEST = 3
+qty 4 with MAX=3 -> Quantity must be a whole number from 1 to 3.

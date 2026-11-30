@@ -5,7 +5,7 @@ const contract = JSON.parse(readFileSync(new URL('../contract/test-cases.json', 
 const expand = (v) => (v === 'LONG_5000' ? 'A'.repeat(5000) : v)
 const post = async (path, body) => (await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body ?? {}) })).json()
 const rows = []
-for (const c of [...contract.cases, ...contract.securityCases]) {
+for (const c of [...contract.cases, ...contract.securityCases, ...contract.regressionCases]) {
   await post('/api/reset')
   const seen = []
   for (const [item, quantity] of c.steps) seen.push(await post('/api/reserve', { item: expand(item), quantity }))

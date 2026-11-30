@@ -30,12 +30,28 @@ function showDecision(decision) {
   $('result').hidden = false
 }
 
+function showFailure() {
+  // F8: an unexpected error must not leave the previous decision on screen. State is only replaced after
+  // reserve() returns, so nothing was reserved.
+  $('verdict').textContent = 'Error'
+  $('message').textContent = 'Something went wrong. Nothing was reserved. Reload the page and try again.'
+  $('code').textContent = 'UNEXPECTED_ERROR'
+  $('rid').textContent = '—'
+  $('result').dataset.state = 'no'
+  $('result').hidden = false
+}
+
 $('reserve-form').addEventListener('submit', (event) => {
   event.preventDefault()
-  const out = reserve(state, { item: $('item').value, quantity: $('quantity').value })
-  state = out.state
-  renderStock()
-  showDecision(out.decision)
+  try {
+    const out = reserve(state, { item: $('item').value, quantity: $('quantity').value })
+    state = out.state
+    renderStock()
+    showDecision(out.decision)
+  } catch (error) {
+    console.error(error)
+    showFailure()
+  }
 })
 
 $('reset').addEventListener('click', () => {
@@ -45,3 +61,4 @@ $('reset').addEventListener('click', () => {
 })
 
 renderStock()
+$('boot-warning').hidden = true

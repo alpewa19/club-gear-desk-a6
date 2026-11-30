@@ -1,0 +1,19 @@
+## SAST (source inspection) with grep: dangerous sinks and patterns
+### S-a HTML sinks / code execution in code-based/src and index.html
+(first run used the pattern on[a-z]+=" without a leading space and falsely matched the word content=" in two meta tags; fixed pattern below)
+none found
+### S-b textContent / replaceChildren used for output
+       7
+### S-c Vue templates in flows.json: v-html or {{{ }}} raw HTML
+none found (only {{ }} text interpolation)
+### S-d function / exec / template nodes that run code server-side
+{"tab":1,"comment":4,"inject":1,"change":14,"ui-template":2,"ui-button":1,"ui-form":1,"link call":2,"http in":3,"http response":1,"link in":1,"switch":1,"link out":1,"ui-base":1,"ui-theme":1,"ui-page":1,"ui-group":2}
+### S-e secrets scan (keys, tokens, passwords) in tracked files
+low-code/package-lock.json:200:        "passport-oauth2-client-password": "0.1.2",
+low-code/package-lock.json:5511:    "node_modules/passport-oauth2-client-password": {
+low-code/package-lock.json:5513:      "resolved": "https://registry.npmjs.org/passport-oauth2-client-password/-/passport-oauth2-client-password-0.1.2.tgz",
+(the three S-e hits are the npm package name passport-oauth2-client-password, not a secret)
+### S-f personal data scan (emails, student ID pattern) in tracked files
+none found
+### S-g CSP meta in code-based/index.html
+Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"

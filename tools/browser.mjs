@@ -26,7 +26,11 @@ export async function launch(port = 9333) {
   socket.onmessage = ({ data }) => {
     const m = JSON.parse(data)
     if (m.method === 'Runtime.consoleAPICalled') consoleLog.push(m.params.args.map((a) => a.value).join(' '))
-    if (m.method === 'Page.javascriptDialogOpening') consoleLog.push(`DIALOG: ${m.params.message}`)
+    if (m.method === 'Page.javascriptDialogOpening') {
+      consoleLog.push(`DIALOG: ${m.params.message}`)
+      // F5: dismiss dialogs so an alert() fails the test instead of hanging it.
+      socket.send(JSON.stringify({ id: 1e9 + consoleLog.length, method: 'Page.handleJavaScriptDialog', params: { accept: false } }))
+    }
     if (!m.id || !pending.has(m.id)) return
     const { resolve, reject } = pending.get(m.id)
     pending.delete(m.id)

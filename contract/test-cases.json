@@ -1,58 +1,472 @@
 {
   "catalog": [
-    { "code": "CAM-01", "name": "Camera kit", "stock": 4, "maintenance": false },
-    { "code": "TRI-02", "name": "Tripod", "stock": 2, "maintenance": false },
-    { "code": "MIC-03", "name": "Wireless microphone", "stock": 1, "maintenance": false },
-    { "code": "PRJ-04", "name": "Mini projector", "stock": 1, "maintenance": true }
+    {
+      "code": "CAM-01",
+      "name": "Camera kit",
+      "stock": 4,
+      "maintenance": false
+    },
+    {
+      "code": "TRI-02",
+      "name": "Tripod",
+      "stock": 2,
+      "maintenance": false
+    },
+    {
+      "code": "MIC-03",
+      "name": "Wireless microphone",
+      "stock": 1,
+      "maintenance": false
+    },
+    {
+      "code": "PRJ-04",
+      "name": "Mini projector",
+      "stock": 1,
+      "maintenance": true
+    }
   ],
   "cases": [
-    { "id": "T1", "kind": "normal", "steps": [["TRI-02", "1"]],
-      "expect": { "reasonCode": "RESERVED", "reservationId": "R-001", "stock": { "CAM-01": 4, "TRI-02": 1, "MIC-03": 1, "PRJ-04": 1 },
-        "message": "Reserved 1 x Tripod. Reservation R-001. 1 left." } },
-    { "id": "T2", "kind": "normal, input normalisation", "steps": [[" cam-01 ", "2"]],
-      "expect": { "reasonCode": "RESERVED", "reservationId": "R-001", "stock": { "CAM-01": 2, "TRI-02": 2, "MIC-03": 1, "PRJ-04": 1 },
-        "message": "Reserved 2 x Camera kit. Reservation R-001. 2 left." } },
-    { "id": "T3", "kind": "boundary: quantity = units left", "steps": [["CAM-01", "4"]],
-      "expect": { "reasonCode": "RESERVED", "reservationId": "R-001", "stock": { "CAM-01": 0, "TRI-02": 2, "MIC-03": 1, "PRJ-04": 1 },
-        "message": "Reserved 4 x Camera kit. Reservation R-001. 0 left." } },
-    { "id": "T4", "kind": "boundary: quantity = units left + 1", "steps": [["CAM-01", "5"]],
-      "expect": { "reasonCode": "INSUFFICIENT_STOCK", "reservationId": null, "stock": { "CAM-01": 4, "TRI-02": 2, "MIC-03": 1, "PRJ-04": 1 },
-        "message": "Not enough stock: 4 x Camera kit available, 5 requested." } },
-    { "id": "T5", "kind": "boundary: quantity 0", "steps": [["TRI-02", "0"]],
-      "expect": { "reasonCode": "INVALID_QUANTITY", "reservationId": null, "stock": { "CAM-01": 4, "TRI-02": 2, "MIC-03": 1, "PRJ-04": 1 },
-        "message": "Quantity must be a whole number from 1 to 5." } },
-    { "id": "T6", "kind": "boundary: quantity 6 (above per-request limit)", "steps": [["CAM-01", "6"]],
-      "expect": { "reasonCode": "INVALID_QUANTITY", "reservationId": null, "stock": { "CAM-01": 4, "TRI-02": 2, "MIC-03": 1, "PRJ-04": 1 },
-        "message": "Quantity must be a whole number from 1 to 5." } },
-    { "id": "T7", "kind": "invalid input: unknown item", "steps": [["XYZ-99", "1"]],
-      "expect": { "reasonCode": "INVALID_ITEM", "reservationId": null, "stock": { "CAM-01": 4, "TRI-02": 2, "MIC-03": 1, "PRJ-04": 1 },
-        "message": "Unknown item code. Use one of: CAM-01, TRI-02, MIC-03, PRJ-04." } },
-    { "id": "T8", "kind": "failure handling: item in maintenance", "steps": [["PRJ-04", "1"]],
-      "expect": { "reasonCode": "ITEM_UNAVAILABLE", "reservationId": null, "stock": { "CAM-01": 4, "TRI-02": 2, "MIC-03": 1, "PRJ-04": 1 },
-        "message": "Mini projector is under maintenance and cannot be reserved." } },
-    { "id": "T9", "kind": "repeated operation", "steps": [["MIC-03", "1"], ["MIC-03", "1"], ["TRI-02", "1"]],
-      "intermediate": [
-        { "reasonCode": "RESERVED", "reservationId": "R-001", "message": "Reserved 1 x Wireless microphone. Reservation R-001. 0 left." },
-        { "reasonCode": "INSUFFICIENT_STOCK", "reservationId": null, "message": "Not enough stock: 0 x Wireless microphone available, 1 requested." }
+    {
+      "id": "T1",
+      "kind": "normal",
+      "steps": [
+        [
+          "TRI-02",
+          "1"
+        ]
       ],
-      "expect": { "reasonCode": "RESERVED", "reservationId": "R-002", "stock": { "CAM-01": 4, "TRI-02": 1, "MIC-03": 0, "PRJ-04": 1 },
-        "message": "Reserved 1 x Tripod. Reservation R-002. 1 left." } },
-    { "id": "T10", "kind": "error feedback without side effects", "steps": [["CAM-01", "2.5"], ["CAM-01", "1e1"], ["CAM-01", "1"]],
-      "intermediate": [
-        { "reasonCode": "INVALID_QUANTITY", "reservationId": null, "message": "Quantity must be a whole number from 1 to 5." },
-        { "reasonCode": "INVALID_QUANTITY", "reservationId": null, "message": "Quantity must be a whole number from 1 to 5." }
+      "expect": {
+        "reasonCode": "RESERVED",
+        "reservationId": "R-001",
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 1,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Reserved 1 x Tripod. Reservation R-001. 1 left."
+      }
+    },
+    {
+      "id": "T2",
+      "kind": "normal, input normalisation",
+      "steps": [
+        [
+          " cam-01 ",
+          "2"
+        ]
       ],
-      "expect": { "reasonCode": "RESERVED", "reservationId": "R-001", "stock": { "CAM-01": 3, "TRI-02": 2, "MIC-03": 1, "PRJ-04": 1 },
-        "message": "Reserved 1 x Camera kit. Reservation R-001. 3 left." } }
+      "expect": {
+        "reasonCode": "RESERVED",
+        "reservationId": "R-001",
+        "stock": {
+          "CAM-01": 2,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Reserved 2 x Camera kit. Reservation R-001. 2 left."
+      }
+    },
+    {
+      "id": "T3",
+      "kind": "boundary: quantity = units left",
+      "steps": [
+        [
+          "CAM-01",
+          "4"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "RESERVED",
+        "reservationId": "R-001",
+        "stock": {
+          "CAM-01": 0,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Reserved 4 x Camera kit. Reservation R-001. 0 left."
+      }
+    },
+    {
+      "id": "T4",
+      "kind": "boundary: quantity = units left + 1",
+      "steps": [
+        [
+          "CAM-01",
+          "5"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "INSUFFICIENT_STOCK",
+        "reservationId": null,
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Not enough stock: 4 x Camera kit available, 5 requested."
+      }
+    },
+    {
+      "id": "T5",
+      "kind": "boundary: quantity 0",
+      "steps": [
+        [
+          "TRI-02",
+          "0"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "INVALID_QUANTITY",
+        "reservationId": null,
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Quantity must be a whole number from 1 to 5."
+      }
+    },
+    {
+      "id": "T6",
+      "kind": "boundary: quantity 6 (above per-request limit)",
+      "steps": [
+        [
+          "CAM-01",
+          "6"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "INVALID_QUANTITY",
+        "reservationId": null,
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Quantity must be a whole number from 1 to 5."
+      }
+    },
+    {
+      "id": "T7",
+      "kind": "invalid input: unknown item",
+      "steps": [
+        [
+          "XYZ-99",
+          "1"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "INVALID_ITEM",
+        "reservationId": null,
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Unknown item code. Use one of: CAM-01, TRI-02, MIC-03, PRJ-04."
+      }
+    },
+    {
+      "id": "T8",
+      "kind": "failure handling: item in maintenance",
+      "steps": [
+        [
+          "PRJ-04",
+          "1"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "ITEM_UNAVAILABLE",
+        "reservationId": null,
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Mini projector is under maintenance and cannot be reserved."
+      }
+    },
+    {
+      "id": "T9",
+      "kind": "repeated operation",
+      "steps": [
+        [
+          "MIC-03",
+          "1"
+        ],
+        [
+          "MIC-03",
+          "1"
+        ],
+        [
+          "TRI-02",
+          "1"
+        ]
+      ],
+      "intermediate": [
+        {
+          "reasonCode": "RESERVED",
+          "reservationId": "R-001",
+          "message": "Reserved 1 x Wireless microphone. Reservation R-001. 0 left."
+        },
+        {
+          "reasonCode": "INSUFFICIENT_STOCK",
+          "reservationId": null,
+          "message": "Not enough stock: 0 x Wireless microphone available, 1 requested."
+        }
+      ],
+      "expect": {
+        "reasonCode": "RESERVED",
+        "reservationId": "R-002",
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 1,
+          "MIC-03": 0,
+          "PRJ-04": 1
+        },
+        "message": "Reserved 1 x Tripod. Reservation R-002. 1 left."
+      }
+    },
+    {
+      "id": "T10",
+      "kind": "error feedback without side effects",
+      "steps": [
+        [
+          "CAM-01",
+          "2.5"
+        ],
+        [
+          "CAM-01",
+          "1e1"
+        ],
+        [
+          "CAM-01",
+          "1"
+        ]
+      ],
+      "intermediate": [
+        {
+          "reasonCode": "INVALID_QUANTITY",
+          "reservationId": null,
+          "message": "Quantity must be a whole number from 1 to 5."
+        },
+        {
+          "reasonCode": "INVALID_QUANTITY",
+          "reservationId": null,
+          "message": "Quantity must be a whole number from 1 to 5."
+        }
+      ],
+      "expect": {
+        "reasonCode": "RESERVED",
+        "reservationId": "R-001",
+        "stock": {
+          "CAM-01": 3,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Reserved 1 x Camera kit. Reservation R-001. 3 left."
+      }
+    }
   ],
   "securityCases": [
-    { "id": "S1", "kind": "HTML in item code", "steps": [["<img src=x onerror=alert(1)>", "1"]],
-      "expect": { "reasonCode": "INVALID_ITEM", "reservationId": null } },
-    { "id": "S2", "kind": "object key as item code", "steps": [["__proto__", "1"]],
-      "expect": { "reasonCode": "INVALID_ITEM", "reservationId": null } },
-    { "id": "S3", "kind": "negative quantity", "steps": [["CAM-01", "-1"]],
-      "expect": { "reasonCode": "INVALID_QUANTITY", "reservationId": null } },
-    { "id": "S4", "kind": "very long item code (5000 chars)", "steps": [["LONG_5000", "1"]],
-      "expect": { "reasonCode": "INVALID_ITEM", "reservationId": null } }
+    {
+      "id": "S1",
+      "kind": "HTML in item code",
+      "steps": [
+        [
+          "<img src=x onerror=alert(1)>",
+          "1"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "INVALID_ITEM",
+        "reservationId": null
+      }
+    },
+    {
+      "id": "S2",
+      "kind": "object key as item code",
+      "steps": [
+        [
+          "__proto__",
+          "1"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "INVALID_ITEM",
+        "reservationId": null
+      }
+    },
+    {
+      "id": "S3",
+      "kind": "negative quantity",
+      "steps": [
+        [
+          "CAM-01",
+          "-1"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "INVALID_QUANTITY",
+        "reservationId": null
+      }
+    },
+    {
+      "id": "S4",
+      "kind": "very long item code (5000 chars)",
+      "steps": [
+        [
+          "LONG_5000",
+          "1"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "INVALID_ITEM",
+        "reservationId": null
+      }
+    }
+  ],
+  "regressionCases": [
+    {
+      "id": "R1",
+      "finding": "F1",
+      "kind": "item with a no-break space (U+00A0) is not trimmed",
+      "steps": [
+        [
+          "\u00a0CAM-01",
+          "1"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "INVALID_ITEM",
+        "reservationId": null,
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Unknown item code. Use one of: CAM-01, TRI-02, MIC-03, PRJ-04."
+      }
+    },
+    {
+      "id": "R2",
+      "finding": "F1",
+      "kind": "quantity with a no-break space is not trimmed",
+      "steps": [
+        [
+          "CAM-01",
+          "1\u00a0"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "INVALID_QUANTITY",
+        "reservationId": null,
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Quantity must be a whole number from 1 to 5."
+      }
+    },
+    {
+      "id": "R3",
+      "finding": "F4",
+      "kind": "rule order: unknown item and bad quantity",
+      "steps": [
+        [
+          "XYZ-99",
+          "0"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "INVALID_ITEM",
+        "reservationId": null,
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Unknown item code. Use one of: CAM-01, TRI-02, MIC-03, PRJ-04."
+      }
+    },
+    {
+      "id": "R4",
+      "finding": "F4",
+      "kind": "rule order: maintenance item and bad quantity",
+      "steps": [
+        [
+          "PRJ-04",
+          "0"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "INVALID_QUANTITY",
+        "reservationId": null,
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Quantity must be a whole number from 1 to 5."
+      }
+    },
+    {
+      "id": "R5",
+      "finding": "F4",
+      "kind": "rule order: maintenance item and quantity above stock",
+      "steps": [
+        [
+          "PRJ-04",
+          "2"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "ITEM_UNAVAILABLE",
+        "reservationId": null,
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Mini projector is under maintenance and cannot be reserved."
+      }
+    },
+    {
+      "id": "R6",
+      "finding": "F3",
+      "kind": "quantity longer than 3 digits",
+      "steps": [
+        [
+          "CAM-01",
+          "0005"
+        ]
+      ],
+      "expect": {
+        "reasonCode": "INVALID_QUANTITY",
+        "reservationId": null,
+        "stock": {
+          "CAM-01": 4,
+          "TRI-02": 2,
+          "MIC-03": 1,
+          "PRJ-04": 1
+        },
+        "message": "Quantity must be a whole number from 1 to 5."
+      }
+    }
   ]
 }

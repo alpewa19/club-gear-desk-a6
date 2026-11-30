@@ -24,7 +24,7 @@ const step = (item, qty) => b.eval(`(() => {
   document.querySelector('button[type=submit]').click()
 })()`)
 const rows = []
-for (const c of [...contract.cases, ...contract.securityCases]) {
+for (const c of [...contract.cases, ...contract.securityCases, ...contract.regressionCases]) {
   await b.eval(`[...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'Reset demo stock').click()`)
   await b.waitFor(`${resultText} === '' && document.querySelector('tr[data-code="CAM-01"] .left')?.textContent === '4' && document.querySelector('tr[data-code="MIC-03"] .left')?.textContent === '1'`)
   const seen = []
@@ -38,7 +38,7 @@ for (const c of [...contract.cases, ...contract.securityCases]) {
     seen.push(await read())
   }
   const last = seen.at(-1); const e = c.expect
-  let pass = last.code === e.reasonCode && last.rid === (e.reservationId ?? '—') && last.imgs === 0
+  let pass = last.verdict === (e.reasonCode === 'RESERVED' ? 'Reserved' : 'Rejected') && last.code === e.reasonCode && last.rid === (e.reservationId ?? '—') && last.imgs === 0
   if (e.message) pass &&= last.message === e.message
   if (e.stock) pass &&= JSON.stringify(last.stock) === JSON.stringify(e.stock)
   ;(c.intermediate ?? []).forEach((x, i) => { pass &&= seen[i].code === x.reasonCode && seen[i].message === x.message })
@@ -55,7 +55,7 @@ await b.sleep(500)
 await step('MIC-03', '1'); await b.sleep(900)
 await b.shot(`${shotDir}/lowcode-mobile.png`)
 await b.close()
-const summary = { passed: rows.filter((r) => r.pass).length, total: rows.length, dialogs, mobileHorizontalOverflow: overflow, rows }
+const summary = { passed: dialogs.length ? 0 : rows.filter((r) => r.pass).length, total: rows.length, dialogs, mobileHorizontalOverflow: overflow, rows }
 writeFileSync(outJson, JSON.stringify(summary, null, 2))
 for (const r of rows) console.log(`${r.pass ? 'PASS' : 'FAIL'} ${r.id} expected=${r.expected} observed=${r.observed.code} ${r.observed.rid} "${String(r.observed.message).slice(0, 70)}"`)
 console.log(`passed ${summary.passed}/${summary.total}; dialogs=${dialogs.length}; mobileOverflow=${overflow}`)

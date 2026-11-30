@@ -1,0 +1,16 @@
+## DAST on code-based static server (own 127.0.0.1:8016)
+### headers of /
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.14.6
+Date: Mon, 30 Nov 2026 09:19:33 GMT
+Content-type: text/html
+Content-Length: 2183
+Last-Modified: Mon, 30 Nov 2026 09:14:45 GMT
+
+### directory listing of /tests/ (status + count of links)
+2
+status=200
+### path traversal attempt /../package.json
+status=404
+### listening address
+Python  36941 ruslanalpenov    3u  IPv4 0xd5682f2ee5b4d2d9      0t0  TCP 127.0.0.1:8016 (LISTEN)

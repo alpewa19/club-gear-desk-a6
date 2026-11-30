@@ -30,3 +30,5 @@ button.secondary { background: #fff; color: var(--accent); border: 1px solid var
 .verdict { font-size: 18px; font-weight: 700; }
 .code { font-size: 13px; opacity: .85; }
 @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 22px; } }
+.warning { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--no-bg); color: var(--no); font-size: 14px; }
+.warning[hidden] { display: none; }

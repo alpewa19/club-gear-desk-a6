@@ -1,0 +1,43 @@
+# Verification of AI review findings (mutations run on a scratch copy; the real code-based/ is unchanged)
+
+## F1 NBSP parity: see 22-dast-inputs-both.log (P8, P10 differ). Re-run of the code-based side:
+{"item":" CAM-01　","quantity":"1"} -> RESERVED
+{"item":"CAM-01","quantity":" 1 "} -> RESERVED
+
+## F2 Unicode upper-casing
+"trı-02" -> RESERVED
+"ſ" -> INVALID_ITEM
+
+## F3 quantity digit cap vs contract wording
+005 -> 5
+0005 -> null
+
+## F4 mutation: swap maintenance check above quantity check in inventory.js; does the suite notice?
+ℹ pass 20
+ℹ fail 0
+
+## F6 mutation: verdict always 'Reserved'; does the UI test notice?
+passed 14/14; dialogs=0; mobileOverflow=false
+
+## F5 mutation suggested by the reviewer: message rendered with innerHTML and the raw item appended
+FAIL S1 expected=INVALID_ITEM observed=INVALID_ITEM — "Unknown item code. Use one of: CAM-01, TRI-02, MIC-03, PRJ-04. ()"
+passed 3/14; dialogs=0; mobileOverflow=false
+
+## F8 failure path: open index.html via file:// and submit; then a thrown error inside reserve()
+file:// stock rows: 0 | result hidden: true | any message to user: false
+after a thrown error the card still shows: "Reserved 1 x Camera kit. Reservation R-001. 3 left." | hidden: false
+
+## F10 mutation: MAX_PER_REQUEST = 3; do tests flag the stale '1 to 5' message?
+✖ T3 boundary: quantity = units left (0.595875ms)
+✖ T4 boundary: quantity = units left + 1 (0.228208ms)
+ℹ pass 17
+ℹ fail 3
+✖ T3 boundary: quantity = units left (0.595875ms)
+✖ T4 boundary: quantity = units left + 1 (0.228208ms)
+qty 4 with MAX=3 -> Quantity must be a whole number from 1 to 5.
+
+## F11 Reset leaves the old input in the form
+after Reset the form still holds: TRI-02 / 2
+
+## Assumption 1: two devices, code-based. Two separate browser profiles each reserve the only MIC-03
+device 1: RESERVED R-001 | device 2: RESERVED R-001

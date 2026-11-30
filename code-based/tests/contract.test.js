@@ -57,3 +57,13 @@ test('reserve never mutates the state it was given', () => {
   reserve(state, { item: 'CAM-01', quantity: '2' })
   assert.equal(JSON.stringify(state), snapshot)
 })
+
+for (const c of contract.regressionCases) {
+  test(`${c.id} (${c.finding}) ${c.kind}`, () => {
+    const last = run(c.steps).at(-1)
+    assert.equal(last.reasonCode, c.expect.reasonCode)
+    assert.equal(last.reservationId, c.expect.reservationId)
+    assert.equal(last.message, c.expect.message)
+    assert.deepEqual(last.stock, c.expect.stock)
+  })
+}

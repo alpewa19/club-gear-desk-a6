@@ -1,0 +1,121 @@
+diff --git a/code-based/index.html b/code-based/index.html
+index 8281c6b..67bbe90 100644
+--- a/code-based/index.html
++++ b/code-based/index.html
+@@ -13,6 +13,7 @@
+         <p class="eyebrow">Club Gear Desk · code-based version</p>
+         <h1>Reserve equipment</h1>
+         <p class="subtitle">Fictional student media club. No accounts, no real data. Stock lives in this browser tab only.</p>
++        <p id="boot-warning" class="warning" role="alert">The app script did not load. Start it with <code>npm start</code> and open http://127.0.0.1:8016/ (opening the file directly does not work).</p>
+       </header>
+ 
+       <section class="card" aria-labelledby="stock-title">
+diff --git a/code-based/src/messages.js b/code-based/src/messages.js
+index 1f164eb..4e9699b 100644
+--- a/code-based/src/messages.js
++++ b/code-based/src/messages.js
+@@ -1,5 +1,5 @@
+ // User-facing text for every reason code. Both implementations must produce these strings byte for byte.
+-import { CATALOG } from './catalog.js'
++import { CATALOG, MAX_PER_REQUEST } from './catalog.js'
+ 
+ const CODES = CATALOG.map((i) => i.code).join(', ')
+ 
+@@ -9,7 +9,7 @@ export function messageFor(code, d) {
+     case 'INSUFFICIENT_STOCK': return `Not enough stock: ${d.left} x ${d.name} available, ${d.qty} requested.`
+     case 'ITEM_UNAVAILABLE': return `${d.name} is under maintenance and cannot be reserved.`
+     case 'INVALID_ITEM': return `Unknown item code. Use one of: ${CODES}.`
+-    case 'INVALID_QUANTITY': return 'Quantity must be a whole number from 1 to 5.'
++    case 'INVALID_QUANTITY': return `Quantity must be a whole number from 1 to ${MAX_PER_REQUEST}.`
+     default: throw new Error(`Unknown reason code: ${code}`)
+   }
+ }
+diff --git a/code-based/src/ui.js b/code-based/src/ui.js
+index 86ecba8..0393af9 100644
+--- a/code-based/src/ui.js
++++ b/code-based/src/ui.js
+@@ -30,12 +30,28 @@ function showDecision(decision) {
+   $('result').hidden = false
+ }
+ 
++function showFailure() {
++  // F8: an unexpected error must not leave the previous decision on screen. State is only replaced after
++  // reserve() returns, so nothing was reserved.
++  $('verdict').textContent = 'Error'
++  $('message').textContent = 'Something went wrong. Nothing was reserved. Reload the page and try again.'
++  $('code').textContent = 'UNEXPECTED_ERROR'
++  $('rid').textContent = '—'
++  $('result').dataset.state = 'no'
++  $('result').hidden = false
++}
++
+ $('reserve-form').addEventListener('submit', (event) => {
+   event.preventDefault()
+-  const out = reserve(state, { item: $('item').value, quantity: $('quantity').value })
+-  state = out.state
+-  renderStock()
+-  showDecision(out.decision)
++  try {
++    const out = reserve(state, { item: $('item').value, quantity: $('quantity').value })
++    state = out.state
++    renderStock()
++    showDecision(out.decision)
++  } catch (error) {
++    console.error(error)
++    showFailure()
++  }
+ })
+ 
+ $('reset').addEventListener('click', () => {
+@@ -45,3 +61,4 @@ $('reset').addEventListener('click', () => {
+ })
+ 
+ renderStock()
++$('boot-warning').hidden = true
+diff --git a/code-based/src/validation.js b/code-based/src/validation.js
+index 8b773c3..addb681 100644
+--- a/code-based/src/validation.js
++++ b/code-based/src/validation.js
+@@ -1,15 +1,19 @@
+ // Input validation layer: turns raw form values into clean values or null. No business rules here.
+ import { MAX_PER_REQUEST } from './catalog.js'
+ 
++// F1: trim only space, tab, CR and LF. String.prototype.trim() also removes no-break and other Unicode
++// spaces, which made the code-based and low-code (JSONata $trim) versions disagree on the same input.
++const asciiTrim = (s) => s.replace(/^[ \t\r\n]+|[ \t\r\n]+$/g, '')
++
+ export function normaliseItem(raw) {
+   if (typeof raw !== 'string') return null
+-  return raw.trim().toUpperCase()
++  return asciiTrim(raw).toUpperCase()
+ }
+ 
+ export function parseQuantity(raw) {
+   let text
+   if (typeof raw === 'number') text = String(raw)
+-  else if (typeof raw === 'string') text = raw.trim()
++  else if (typeof raw === 'string') text = asciiTrim(raw)
+   else return null
+   if (!/^[0-9]{1,3}$/.test(text)) return null
+   const n = Number(text)
+diff --git a/contract/requirements.md b/contract/requirements.md
+index a9a03dd..da4d3d3 100644
+--- a/contract/requirements.md
++++ b/contract/requirements.md
+@@ -29,8 +29,8 @@ The first reservation after a reset gets number `R-001`; each confirmed reservat
+ 
+ | Field | Rules |
+ |---|---|
+-| `item` | Text. Leading and trailing spaces are removed and letters are upper-cased, then it must equal one of the four codes. |
+-| `quantity` | Text or number. After trimming spaces it must contain only digits and be a whole number from 1 to 5. `2.5`, `1e1`, `-1`, empty are invalid. |
++| `item` | Text. Leading and trailing whitespace is removed (only space, tab, carriage return and line feed; a no-break space is not removed), letters are upper-cased, then it must equal one of the four codes. |
++| `quantity` | Text or number. After the same trimming it must be 1 to 3 digits and a whole number from 1 to 5. `2.5`, `1e1`, `-1`, `0005` and empty are invalid; `05` is valid. |
+ 
+ ## Outputs
+ 
+@@ -65,4 +65,4 @@ A rejected request never changes the stock or the reservation counter.
+ 
+ ## Test cases
+ 
+-The ten shared cases and four security cases are in `test-cases.json`. Every case starts from a reset. A case with several steps runs them in order; the last step is the observed result.
++The ten shared cases T1–T10 and four security cases S1–S4 are in `test-cases.json`. They were written before either implementation. Six regression cases R1–R6 were added after the AI review (findings F1, F3, F4) and run in both versions too. Every case starts from a reset. A case with several steps runs them in order; the last step is the observed result.

@@ -1,0 +1,143 @@
+
+> club-gear-desk-code@1.0.0 test
+> node --test tests/
+
+✔ T1 normal (0.976ms)
+✔ T2 normal, input normalisation (0.10625ms)
+✔ T3 boundary: quantity = units left (0.138958ms)
+✔ T4 boundary: quantity = units left + 1 (0.067083ms)
+✔ T5 boundary: quantity 0 (0.0705ms)
+✔ T6 boundary: quantity 6 (above per-request limit) (0.063334ms)
+✔ T7 invalid input: unknown item (0.060875ms)
+✔ T8 failure handling: item in maintenance (0.045666ms)
+✔ T9 repeated operation (0.093291ms)
+✔ T10 error feedback without side effects (0.102792ms)
+✔ S1 HTML in item code (0.07725ms)
+✔ S2 object key as item code (0.43725ms)
+✔ S3 negative quantity (0.041541ms)
+✔ S4 very long item code (5000 chars) (0.045292ms)
+✔ AC6 reset: a fresh state restores the catalog and the counter (0.05875ms)
+✔ reserve never mutates the state it was given (0.076583ms)
+✖ R1 (F1) item with a no-break space (U+00A0) is not trimmed (0.583834ms)
+✖ R2 (F1) quantity with a no-break space is not trimmed (0.091917ms)
+✔ R3 (F4) rule order: unknown item and bad quantity (0.030333ms)
+✔ R4 (F4) rule order: maintenance item and bad quantity (0.02975ms)
+✔ R5 (F4) rule order: maintenance item and quantity above stock (0.024625ms)
+✔ R6 (F3) quantity longer than 3 digits (0.026292ms)
+✔ normaliseItem trims and upper-cases text, rejects other types (0.898042ms)
+✔ parseQuantity accepts whole numbers 1-5 as text or number (0.180875ms)
+✔ catalog data is frozen (0.064666ms)
+✔ messageFor throws on an unknown reason code (0.220458ms)
+✖ F1: only ASCII whitespace is trimmed, as JSONata $trim does in the low-code version (0.545458ms)
+✖ F10: the quantity message is built from MAX_PER_REQUEST (0.68625ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 24
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 92.888
+
+✖ failing tests:
+
+test at tests/contract.test.js:62:3
+✖ R1 (F1) item with a no-break space (U+00A0) is not trimmed (0.583834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'RESERVED'
+  - 'INVALID_ITEM'
+  
+      at TestContext.<anonymous> (file:///Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/code-based/tests/contract.test.js:64:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'RESERVED',
+    expected: 'INVALID_ITEM',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.js:62:3
+✖ R2 (F1) quantity with a no-break space is not trimmed (0.091917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'RESERVED'
+  - 'INVALID_QUANTITY'
+  
+      at TestContext.<anonymous> (file:///Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/code-based/tests/contract.test.js:64:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'RESERVED',
+    expected: 'INVALID_QUANTITY',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/units.test.js:28:1
+✖ F1: only ASCII whitespace is trimmed, as JSONata $trim does in the low-code version (0.545458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'TRI-02'
+  - ' TRI-02'
+  
+      at TestContext.<anonymous> (file:///Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/code-based/tests/units.test.js:30:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'TRI-02',
+    expected: ' TRI-02',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/units.test.js:35:1
+✖ F10: the quantity message is built from MAX_PER_REQUEST (0.68625ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /1 to 5/. Input:
+  
+  '// User-facing text for every reason code. Both implementations must produce these strings byte for byte.\n' +
+    "import { CATALOG } from './catalog.js'\n" +
+    '\n' +
+    "const CODES = CATALOG.map((i) => i.code).join(', ')\n" +
+    '\n' +
+    'export function messageFor(code, d) {\n' +
+    '  switch (code) {\n' +
+    "    case 'RESERVED': return `Reserved ${d.qty} x ${d.name}. Reservation ${d.id}. ${d.left} left.`\n" +
+    "    case 'INSUFFICIENT_STOCK': return `Not enough stock: ${d.left} x ${d.name} available, ${d.qty} requested.`\n" +
+    "    case 'ITEM_UNAVAILABLE': return `${d.name} is under maintenance and cannot be reserved.`\n" +
+    "    case 'INVALID_ITEM': return `Unknown item code. Use one of: ${CODES}.`\n" +
+    "    case 'INVALID_QUANTITY': return 'Quantity must be a whole number from 1 to 5.'\n" +
+    '    default: throw new Error(`Unknown reason code: ${code}`)\n' +
+    '  }\n' +
+    '}\n'
+  
+      at TestContext.<anonymous> (file:///Users/ruslanalpenov/kbtu/kbtu/output/assignment06_gear_desk/code-based/tests/units.test.js:39:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "// User-facing text for every reason code. Both implementations must produce these strings byte for byte.\nimport { CATALOG } from './catalog.js'\n\nconst CODES = CATALOG.map((i) => i.code).join(', ')\n\nexport function messageFor(code, d) {\n  switch (code) {\n    case 'RESERVED': return `Reserved ${d.qty} x ${d.name}. Reservation ${d.id}. ${d.left} left.`\n    case 'INSUFFICIENT_STOCK': return `Not enough stock: ${d.left} x ${d.name} available, ${d.qty} requested.`\n    case 'ITEM_UNAVAILABLE': return `${d.name} is under maintenance and cannot be reserved.`\n    case 'INVALID_ITEM': return `Unknown item code. Use one of: ${CODES}.`\n    case 'INVALID_QUANTITY': return 'Quantity must be a whole number from 1 to 5.'\n    default: throw new Error(`Unknown reason code: ${code}`)\n  }\n}\n",
+    expected: /1 to 5/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+exit=1

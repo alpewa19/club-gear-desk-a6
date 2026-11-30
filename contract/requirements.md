@@ -29,8 +29,8 @@ The first reservation after a reset gets number `R-001`; each confirmed reservat
 
 | Field | Rules |
 |---|---|
-| `item` | Text. Leading and trailing spaces are removed and letters are upper-cased, then it must equal one of the four codes. |
-| `quantity` | Text or number. After trimming spaces it must contain only digits and be a whole number from 1 to 5. `2.5`, `1e1`, `-1`, empty are invalid. |
+| `item` | Text. Leading and trailing whitespace is removed (only space, tab, carriage return and line feed; a no-break space is not removed), letters are upper-cased, then it must equal one of the four codes. |
+| `quantity` | Text or number. After the same trimming it must be 1 to 3 digits and a whole number from 1 to 5. `2.5`, `1e1`, `-1`, `0005` and empty are invalid; `05` is valid. |
 
 ## Outputs
 
@@ -65,4 +65,4 @@ A rejected request never changes the stock or the reservation counter.
 
 ## Test cases
 
-The ten shared cases and four security cases are in `test-cases.json`. Every case starts from a reset. A case with several steps runs them in order; the last step is the observed result.
+The ten shared cases T1–T10 and four security cases S1–S4 are in `test-cases.json`. They were written before either implementation. Six regression cases R1–R6 were added after the AI review (findings F1, F3, F4) and run in both versions too. Every case starts from a reset. A case with several steps runs them in order; the last step is the observed result.

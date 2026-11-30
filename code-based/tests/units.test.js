@@ -24,3 +24,17 @@ test('catalog data is frozen', () => {
 test('messageFor throws on an unknown reason code', () => {
   assert.throws(() => messageFor('NOPE', {}), /Unknown reason code/)
 })
+
+test('F1: only ASCII whitespace is trimmed, as JSONata $trim does in the low-code version', () => {
+  assert.equal(normaliseItem('\t tri-02 \r\n'), 'TRI-02')
+  assert.equal(normaliseItem(' TRI-02'), ' TRI-02')
+  assert.equal(parseQuantity('2 '), null)
+  assert.equal(parseQuantity('\t2\n'), 2)
+})
+
+test('F10: the quantity message is built from MAX_PER_REQUEST', async () => {
+  const { MAX_PER_REQUEST } = await import('../src/catalog.js')
+  assert.match(messageFor('INVALID_QUANTITY', {}), new RegExp(`from 1 to ${MAX_PER_REQUEST}\\.$`))
+  const src = (await import('node:fs')).readFileSync(new URL('../src/messages.js', import.meta.url), 'utf8')
+  assert.doesNotMatch(src, /1 to 5/)
+})
