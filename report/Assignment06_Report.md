@@ -29,7 +29,7 @@ I built one feature, *Reserve equipment*, twice against the same written contrac
 | Task 7: time per phase and measured comparison matrix with a recommendation | 9 |
 | Task 8: defects and fixes, limitations, residual risks, release decision, 150–200 word reflection, next improvement | 10 |
 | AI-use record: tool and date, prompt summary, output used, problems found, changes made, verification sources | Appendix A |
-| Source and export files | Attached `flows.json` and `A6_Alpenov_Ruslan_source.zip` (both versions, contract, test tools); the same files are in the repository |
+| Source and export files | Attached `flows.json`; the key source code is shown in sections 4 and 7.3, and the full source of both versions is in the repository |
 
 ## 2. Task 1: baseline and requirements
 
